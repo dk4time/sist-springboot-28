@@ -138,16 +138,79 @@ main .t-footer{border:1px solid var(--t-line);border-radius:12px;margin:8px 0 24
 <header class="hero-band shift"><div class="hero"><div class="eyebrow">Java foundations · Spring Boot preparation</div><h1>Java Prerequisites<br>for Spring Boot</h1><p>A focused, interactive bridge from Core Java to Spring Boot. Learn the language features you will actually use in controllers, services, repositories, DTOs, validation and exception handling.</p><div class="chips"><span class="chip">Concept explanations</span><span class="chip">Copy-ready examples</span><span class="chip">Interactive comparisons</span><span class="chip">Readiness quiz</span><span class="chip">Complete runnable code</span></div></div></header>
 <div class="wrap page shift" id="pageLayout">
 <nav id="roadmapNav" class="drawer" aria-label="Contents"><b>Learning roadmap</b>
-<a href="#roadmap">Study order</a><a href="#oop">1. Classes & OOP</a><a href="#constructors">2. Constructors & this</a><a href="#interfaces">3. Interfaces</a><a href="#access">4. Encapsulation & final</a><a href="#static">5. static</a><a href="#collections">6. Collections & generics</a><a href="#exceptions">7. Exceptions</a><a href="#annotations">8. Annotations</a><a href="#enum">9. Enums</a><a href="#optional">10. Optional</a><a href="#streams">11. Streams & lambdas</a><a href="#records">12. Records</a><a href="#datetime">13. Date & time</a><a href="#json">14. JSON mapping basics</a><a href="#packages">15. Packages & imports</a><a href="#equality">16. equals & hashCode</a><a href="#functional">17. Functional interfaces</a><a href="#composition">18. Abstract & composition</a><a href="#jdk">19. JDK & running Java</a><a href="#checklist">Readiness checklist</a><a href="#quiz">Knowledge check</a>
+<a href="#roadmap">Study order</a><a href="#jdk">1. JDK & running Java</a><a href="#basics">2. Java basics</a><a href="#oop">3. Classes & OOP (4 pillars)</a><a href="#constructors">4. Constructors & this</a><a href="#interfaces">5. Interfaces</a><a href="#composition">6. Abstract & composition</a><a href="#access">7. Encapsulation & final</a><a href="#static">8. static</a><a href="#packages">9. Packages & imports</a><a href="#equality">10. equals & hashCode</a><a href="#collections">11. Collections & generics</a><a href="#exceptions">12. Exceptions</a><a href="#annotations">13. Annotations</a><a href="#reflection">14. Reflection</a><a href="#enum">15. Enums</a><a href="#records">16. Records</a><a href="#functional">17. Functional interfaces</a><a href="#streams">18. Lambdas & Streams</a><a href="#optional">19. Optional</a><a href="#datetime">20. Date & time</a><a href="#json">21. JSON mapping basics</a><a href="#di">22. Dependency injection</a><a href="#build">23. Maven, Gradle & Git</a><a href="#logging">24. Logging</a><a href="#http">25. HTTP & REST</a><a href="#sql">26. SQL & JDBC</a><a href="#testing">27. Unit testing</a><a href="#checklist">Readiness checklist</a><a href="#quiz">Knowledge check</a>
 </nav>
 <main>
 <section class="section" id="roadmap"><h2>How much Java do students need?</h2><p class="lead">Students do not need to master every Core Java topic again. They should be comfortable reading, writing and explaining the following concepts before starting a Spring Boot project.</p>
 <div class="grid"><div class="tile"><b>Must know first</b>Classes, objects, constructors, interfaces, encapsulation, access modifiers, <code>final</code>, collections, generics and exception handling.</div><div class="tile"><b>Modern Java used frequently</b>Annotations, enums, lambdas, Streams, Optional and Records.</div><div class="tile"><b>Useful supporting knowledge</b>Static members, inheritance, polymorphism, composition, Date/Time API and basic JSON.</div><div class="tile"><b>Not a prerequisite to relearn deeply</b>Applets, AWT/Swing, Java serialization internals, advanced concurrency and JVM tuning.</div></div>
-<div class="callout good"><b>Suggested sequence:</b> OOP foundations → collections/generics → exceptions → annotations → modern Java (Optional, Streams, Records) → connect these concepts to Spring Boot layers.</div>
+<div class="callout good"><b>Suggested sequence:</b> JDK &amp; Java basics → OOP (4 pillars) → interfaces &amp; constructors → collections/generics → exceptions → annotations &amp; reflection → records → <b>functional interfaces → lambdas &amp; Streams → Optional</b> → dependency injection → tooling (Maven, Git, logging) → HTTP, SQL and testing → Spring Boot. Each topic only uses ideas taught earlier.</div>
 <table><tr><th>Priority</th><th>Topics</th><th>Why Spring Boot needs them</th></tr><tr><td>Essential</td><td>Class, object, constructor, interface, DI-ready design</td><td>Controllers, services, repositories and dependency injection</td></tr><tr><td>Essential</td><td>Collections, generics, exceptions</td><td>API lists, typed responses and error handling</td></tr><tr><td>High</td><td>Annotations, enums, records</td><td>Spring metadata, fixed states and DTOs</td></tr><tr><td>High</td><td>Lambdas, Streams, Optional</td><td>Filtering, mapping and handling absent values</td></tr><tr><td>Useful</td><td>Date/Time, JSON, static</td><td>Request/response data and utility behaviour</td></tr><tr><td>Essential</td><td>Packages, imports, JDK setup</td><td>Component scanning, project structure and running the application</td></tr><tr><td>High</td><td>Functional interfaces, method references</td><td>Lambdas in Optional, Streams and mappers</td></tr><tr><td>Useful</td><td>equals/hashCode, abstract classes, composition</td><td>Correct collections behaviour and clean component design</td></tr></table>
+<h3>Additional prerequisites added</h3><table><tr><th>Priority</th><th>Topic</th><th>Why Spring Boot needs it</th></tr><tr><td>Essential</td><td>Java basics, dependency injection by hand</td><td>Everyday syntax and the idea behind IoC</td></tr><tr><td>Essential</td><td>HTTP/REST, SQL/JDBC</td><td>Controllers, status codes, repositories and JPA</td></tr><tr><td>High</td><td>Maven/Gradle, Git, logging, JUnit/Mockito</td><td>Building, versioning, diagnosing and testing the app</td></tr><tr><td>Useful</td><td>Reflection</td><td>Explains how annotations and component scanning work</td></tr></table>
 </section>
 
-<section class="section" id="oop"><h2>1. Classes, Objects and OOP</h2><p>A class defines a type; an object is an instance of that class. Spring-managed components are still ordinary Java objects whose creation and wiring are managed by Spring.</p>
+<section class="section" id="jdk"><h2>1. JDK setup, compiling and running</h2><p>Before writing Spring Boot code, students must be able to install a JDK, confirm the version and run Java from the terminal. <b>Spring Boot 3.x requires Java 17 or later</b>; Java 21 (an LTS release) is a common choice for new projects.</p>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>JDK</td><td>Java Development Kit: compiler (<code>javac</code>), runtime and tools. Required for development.</td></tr>
+<tr><td>JRE / runtime</td><td>What runs compiled bytecode. Included in the JDK.</td></tr>
+<tr><td>JVM</td><td>The virtual machine that executes <code>.class</code> bytecode.</td></tr>
+<tr><td>JAR</td><td>A zip archive of classes and resources. Spring Boot builds an executable “fat” JAR.</td></tr>
+<tr><td>Classpath</td><td>Where the JVM looks for classes and libraries. Maven manages it for you.</td></tr>
+<tr><td><code>JAVA_HOME</code></td><td>Environment variable pointing to the JDK folder; used by Maven and IDEs.</td></tr></table>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>java -version            # runtime version (should be 17 or later)
+javac -version           # compiler version
+echo $JAVA_HOME          # macOS/Linux   (Windows: echo %JAVA_HOME%)
+mvn -v                   # shows which Java version Maven is using
+
+javac Main.java          # compile -&gt; Main.class
+java Main                # run the class
+java Main.java           # Java 11+: compile and run a single file directly
+java -jar target/demo-0.0.1-SNAPSHOT.jar   # run a packaged Spring Boot app</code></pre>
+<div class="callout warn"><b>Common pitfall:</b> the IDE, the terminal and Maven may each use a different JDK. If Maven reports <code>release version 21 not supported</code> or <code>invalid target release</code>, check <code>mvn -v</code> and <code>JAVA_HOME</code>.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: java Main.java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Java version : " + System.getProperty("java.version"));
+        System.out.println("Vendor       : " + System.getProperty("java.vendor"));
+        System.out.println("Java home    : " + System.getProperty("java.home"));
+        System.out.println("Feature level: " + Runtime.version().feature());
+        boolean ready = Runtime.version().feature() &gt;= 17;
+        System.out.println(ready ? "Ready for Spring Boot 3" : "Upgrade to Java 17 or later");
+    }
+}</code></pre></div></section>
+
+<section class="section" id="basics"><h2>2. Java language basics</h2><p>Before OOP, students must be fluent in the building blocks used inside every method: variables, data types, operators, decisions, loops, methods, arrays and Strings.</p><table><tr><th>Topic</th><th>Know this</th></tr><tr><td>Primitives vs wrappers</td><td><code>int</code>/<code>double</code>/<code>boolean</code> vs <code>Integer</code>/<code>Double</code>/<code>Boolean</code>. Wrappers can be <code>null</code> and are required in generics (<code>List&lt;Integer&gt;</code>); entity ids are usually <code>Long</code>.</td></tr><tr><td>String</td><td>Immutable. Compare with <code>equals()</code>, never <code>==</code>. Know <code>isBlank</code>, <code>trim</code>, <code>split</code>, <code>String.format</code>, <code>StringBuilder</code>.</td></tr><tr><td>Control flow</td><td><code>if/else</code>, <code>switch</code>, <code>for</code>, enhanced <code>for</code>, <code>while</code>, <code>break/continue</code>.</td></tr><tr><td>Methods</td><td>Parameters, return types, overloading, pass-by-value of references.</td></tr><tr><td><code>var</code>, text blocks</td><td>Java 10+ local type inference; Java 15+ <code>"""</code> multi-line strings (handy for JSON and SQL).</td></tr></table><div class="complete-example"><h3>Complete runnable example — Main.java</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java  (Java 15+)
+public class Main {
+    static int square(int n) { return n * n; }                // method
+
+    public static void main(String[] args) {
+        int count = 5;  double price = 99.5;  boolean active = true;   // primitives
+        Integer maybe = null;                                  // wrapper can be null
+        String name = "  Arun  ";
+        System.out.println(name.trim().toUpperCase() + " " + "arun".equals(name.trim()));
+
+        for (int i = 1; i &lt;= 3; i++) System.out.println(i + " squared = " + square(i));
+        int[] marks = {80, 45, 92};                            // array
+        int total = 0;
+        for (int m : marks) total += m;                        // enhanced for
+        System.out.println("Average = " + (double) total / marks.length);
+
+        String grade = switch (total / marks.length) {         // switch expression
+            case 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100 -&gt; "A";
+            default -&gt; total / marks.length &gt;= 60 ? "B" : "C";
+        };
+        var text = """
+            {"name":"Arun","grade":"%s"}
+            """.formatted(grade);                              // var + text block
+        System.out.print(text);
+
+        StringBuilder sb = new StringBuilder();                // efficient concatenation
+        for (String s : new String[]{"a", "b", "c"}) sb.append(s).append(',');
+        System.out.println(sb);
+        System.out.println(maybe == null ? "no value" : "value");
+    }
+}</code></pre></div></section>
+
+<section class="section" id="oop"><h2>3. Classes, Objects and OOP</h2><p>A class defines a type; an object is an instance of that class. Spring-managed components are still ordinary Java objects whose creation and wiring are managed by Spring.</p>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class User {
     private String name;
     private String email;
@@ -160,28 +223,102 @@ main .t-footer{border:1px solid var(--t-line);border-radius:12px;margin:8px 0 24
 User user = new User();</code></pre>
 <div class="grid"><div class="tile"><b>Encapsulation</b>Keep fields private and expose controlled behaviour through methods.</div><div class="tile"><b>Abstraction</b>Expose what a component does while hiding implementation details.</div><div class="tile"><b>Inheritance</b>Reuse or specialize behaviour with <code>extends</code>; use it where an is-a relationship exists.</div><div class="tile"><b>Polymorphism</b>Use a parent type or interface to refer to different implementations.</div></div>
 <div class="callout">Spring connection: a <code>UserController</code>, <code>UserService</code> and <code>UserRepository</code> are classes whose objects collaborate to process a request.</div>
-<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
-class Person {
-    private final String name;                 // Encapsulation
-    Person(String name) { this.name = name; }
-    public String getName() { return name; }
-    public void introduce() { System.out.println("I am " + name); }
-}
-class Student extends Person {                 // Inheritance
-    Student(String name) { super(name); }
-    @Override
-    public void introduce() {                   // Polymorphism
-        System.out.println("Student: " + getName());
+<h3>The four pillars — complete implementation</h3><p class="muted">Each example is a standalone file: save as <code>Main.java</code>, then run <code>java Main.java</code> (Java 11+).</p><div class="complete-example"><h3>Pillar 1 — Encapsulation</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+class BankAccount {
+    private double balance;                       // hidden state
+
+    public BankAccount(double openingBalance) {
+        if (openingBalance &lt; 0) throw new IllegalArgumentException("Negative opening balance");
+        this.balance = openingBalance;
     }
+    public void deposit(double amount) {          // controlled access + validation
+        if (amount &lt;= 0) throw new IllegalArgumentException("Deposit must be positive");
+        balance += amount;
+    }
+    public void withdraw(double amount) {
+        if (amount &gt; balance) throw new IllegalStateException("Insufficient funds");
+        balance -= amount;
+    }
+    public double getBalance() { return balance; } // read-only view, no setter
 }
 public class Main {
     public static void main(String[] args) {
-        Person person = new Student("Arun");   // Parent reference, child object
-        person.introduce();
+        BankAccount acc = new BankAccount(1000);
+        acc.deposit(500);
+        acc.withdraw(200);
+        System.out.println("Balance: " + acc.getBalance());   // 1300.0
+        // acc.balance = 99999;   // compile error: balance has private access
     }
-}</code></pre></div></section>
+}</code></pre></div><div class="complete-example"><h3>Pillar 2 — Abstraction</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+abstract class Payment {                          // hides HOW, exposes WHAT
+    protected final double amount;
+    Payment(double amount) { this.amount = amount; }
+    public abstract void pay();                   // each subclass supplies the detail
+    public void receipt() { System.out.println("Paid Rs." + amount); }   // shared behaviour
+}
+class UpiPayment extends Payment {
+    UpiPayment(double amount) { super(amount); }
+    @Override public void pay() { System.out.println("Processing UPI payment..."); }
+}
+class CardPayment extends Payment {
+    CardPayment(double amount) { super(amount); }
+    @Override public void pay() { System.out.println("Charging card..."); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Payment payment = new UpiPayment(750);    // caller depends only on the abstraction
+        payment.pay();
+        payment.receipt();
+    }
+}</code></pre></div><div class="complete-example"><h3>Pillar 3 — Inheritance</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+class Employee {
+    protected String name;
+    protected double baseSalary;
+    Employee(String name, double baseSalary) { this.name = name; this.baseSalary = baseSalary; }
+    public double salary() { return baseSalary; }
+    public void show() { System.out.println(name + " earns " + salary()); }
+}
+class Manager extends Employee {                  // Manager IS-A Employee
+    private final double bonus;
+    Manager(String name, double baseSalary, double bonus) {
+        super(name, baseSalary);                  // call the parent constructor first
+        this.bonus = bonus;
+    }
+    @Override public double salary() { return super.salary() + bonus; }  // reuse + extend
+}
+public class Main {
+    public static void main(String[] args) {
+        Employee e = new Employee("Arun", 50000);
+        Manager m = new Manager("Meena", 80000, 15000);
+        e.show();   // Arun earns 50000.0
+        m.show();   // Meena earns 95000.0  (inherited show(), overridden salary())
+    }
+}</code></pre></div><div class="complete-example"><h3>Pillar 4 — Polymorphism (overriding and overloading)</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+interface Notifier { void send(String message); }
 
-<section class="section" id="constructors"><h2>2. Constructors, this and object creation</h2><p>A constructor initializes an object. Constructor knowledge is essential because Spring commonly supplies dependencies through constructors.</p>
+class EmailNotifier implements Notifier {
+    public void send(String message) { System.out.println("EMAIL: " + message); }
+}
+class SmsNotifier implements Notifier {
+    public void send(String message) { System.out.println("SMS: " + message); }
+}
+class Calculator {
+    int add(int a, int b) { return a + b; }               // compile-time polymorphism
+    double add(double a, double b) { return a + b; }      // (method overloading)
+}
+public class Main {
+    public static void main(String[] args) {
+        // Runtime polymorphism: same reference type, behaviour chosen by actual object
+        Notifier[] notifiers = { new EmailNotifier(), new SmsNotifier() };
+        for (Notifier n : notifiers) n.send("Order shipped");
+
+        Calculator c = new Calculator();
+        System.out.println(c.add(2, 3));        // 5
+        System.out.println(c.add(2.5, 3.5));    // 6.0
+    }
+}</code></pre></div><div class="callout good"><b>Spring connection:</b> encapsulation protects entity state, abstraction becomes <code>interface UserService</code>, inheritance gives shared base classes, and polymorphism lets Spring inject <code>UserServiceImpl</code> wherever <code>UserService</code> is required.</div></section>
+
+<section class="section" id="constructors"><h2>4. Constructors, this and object creation</h2><p>A constructor initializes an object. Constructor knowledge is essential because Spring commonly supplies dependencies through constructors.</p>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class UserService {
     private final UserRepository repository;
 
@@ -216,7 +353,7 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="interfaces"><h2>3. Interfaces and implementations</h2><p>An interface defines a contract. A class implements that contract and provides its behaviour. This lets code depend on an abstraction instead of a concrete implementation.</p>
+<section class="section" id="interfaces"><h2>5. Interfaces and implementations</h2><p>An interface defines a contract. A class implements that contract and provides its behaviour. This lets code depend on an abstraction instead of a concrete implementation.</p>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public interface NotificationService {
     void send(String message);
 }
@@ -257,7 +394,60 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="access"><h2>4. Encapsulation, access modifiers and final</h2>
+<section class="section" id="composition"><h2>6. Abstract classes, interfaces and composition</h2><p>Both abstract classes and interfaces describe behaviour that other classes complete. Knowing when to use each—and when to avoid inheritance entirely—helps you design clean Spring components.</p>
+<table><tr><th></th><th>Abstract class</th><th>Interface</th></tr>
+<tr><td>Instances</td><td>Cannot be instantiated</td><td>Cannot be instantiated</td></tr>
+<tr><td>State</td><td>Can hold instance fields</td><td>Only constants (<code>static final</code>)</td></tr>
+<tr><td>Constructors</td><td>Yes</td><td>No</td></tr>
+<tr><td>Inheritance</td><td>A class extends only one</td><td>A class can implement many</td></tr>
+<tr><td>Methods</td><td>Abstract and concrete</td><td>Abstract, <code>default</code>, <code>static</code> and <code>private</code></td></tr>
+<tr><td>Use when</td><td>Sharing code and state among closely related classes</td><td>Defining a capability or contract (most Spring services)</td></tr></table>
+<h3>Composition over inheritance</h3><p>Inheritance models an <b>is-a</b> relationship. Composition models a <b>has-a</b> relationship: a class holds references to collaborators and delegates work to them. Spring applications are built mostly by composition—a controller <em>has a</em> service, a service <em>has a</em> repository—and the container injects those collaborators.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// Inheritance: tightly bound to one parent
+class OrderService extends EmailSender { }
+
+// Composition: depends on a contract, easy to replace or mock
+class OrderService {
+    private final NotificationSender sender;
+    OrderService(NotificationSender sender) { this.sender = sender; }
+}</code></pre>
+<div class="callout good">Spring connection: prefer small interfaces plus constructor-injected collaborators. Deep inheritance hierarchies make components harder to test and change.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+interface NotificationSender {
+    void send(String to, String message);
+    default String channel() { return "generic"; }           // default method
+}
+abstract class BaseSender implements NotificationSender {
+    private int sentCount;                                    // shared state
+    @Override
+    public final void send(String to, String message) {      // template method
+        deliver(to, "[" + channel() + "] " + message);
+        sentCount++;
+    }
+    protected abstract void deliver(String to, String text);
+    int getSentCount() { return sentCount; }
+}
+class EmailSender extends BaseSender {
+    @Override public String channel() { return "email"; }
+    @Override protected void deliver(String to, String text) { System.out.println("Email to " + to + ": " + text); }
+}
+class SmsSender extends BaseSender {
+    @Override public String channel() { return "sms"; }
+    @Override protected void deliver(String to, String text) { System.out.println("SMS to " + to + ": " + text); }
+}
+class OrderService {                                          // composition
+    private final NotificationSender sender;
+    OrderService(NotificationSender sender) { this.sender = sender; }
+    void placeOrder(String customer) { sender.send(customer, "Your order is confirmed"); }
+}
+public class Main {
+    public static void main(String[] args) {
+        new OrderService(new EmailSender()).placeOrder("arun@example.com");
+        new OrderService(new SmsSender()).placeOrder("+91-90000-00000");
+    }
+}</code></pre></div></section>
+
+<section class="section" id="access"><h2>7. Encapsulation, access modifiers and final</h2>
 <table><tr><th>Modifier</th><th>Visibility</th></tr><tr><td><code>private</code></td><td>Inside the declaring class</td></tr><tr><td><code>default</code> (no modifier)</td><td>Within the same package</td></tr><tr><td><code>protected</code></td><td>Same package and subclasses, subject to Java access rules</td></tr><tr><td><code>public</code></td><td>Accessible wherever the type/member is accessible</td></tr></table>
 <p><code>final</code> has different uses depending on what it modifies:</p>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>final int maxUsers = 100;  // cannot reassign variable
@@ -287,7 +477,7 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="static"><h2>5. static members</h2><p>A static field or method belongs to the class rather than to an individual object.</p>
+<section class="section" id="static"><h2>8. static members</h2><p>A static field or method belongs to the class rather than to an individual object.</p>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class AppInfo {
     public static final String APP_NAME = "User Portal";
 
@@ -317,7 +507,93 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="collections"><h2>6. Collections and Generics</h2><p>Spring APIs frequently return collections of entities or DTOs. Generics make the element type explicit and help the compiler catch type errors.</p>
+<section class="section" id="packages"><h2>9. Packages and imports</h2><p>A package groups related classes and gives each class a fully qualified name such as <code>com.example.demo.service.UserService</code>. The package name mirrors the folder structure on disk.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>src/main/java/com/example/demo/
+├── DemoApplication.java          // package com.example.demo;
+├── controller/UserController.java // package com.example.demo.controller;
+├── service/UserService.java       // package com.example.demo.service;
+├── repository/UserRepository.java // package com.example.demo.repository;
+└── dto/UserResponse.java          // package com.example.demo.dto;</code></pre>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>package com.example.demo.controller;
+
+import com.example.demo.service.UserService;   // class from another package
+import java.util.List;                         // JDK class
+
+public class UserController {
+    private final UserService service;
+    public UserController(UserService service) { this.service = service; }
+}</code></pre>
+<table><tr><th>Form</th><th>Example</th><th>Meaning</th></tr>
+<tr><td>Single-type import</td><td><code>import java.util.List;</code></td><td>Imports one type (preferred, explicit)</td></tr>
+<tr><td>Wildcard import</td><td><code>import java.util.*;</code></td><td>Imports all types in that package (not sub-packages)</td></tr>
+<tr><td>Static import</td><td><code>import static java.lang.Math.max;</code></td><td>Use a static member without the class name</td></tr>
+<tr><td>No import needed</td><td><code>String</code>, same-package classes</td><td><code>java.lang</code> and the current package are always visible</td></tr></table>
+<div class="callout warn"><b>Spring connection:</b> component scanning starts from the package of the class annotated with <code>@SpringBootApplication</code> and includes its sub-packages. A <code>@Service</code> placed in <code>com.other.service</code> will not be discovered by an application in <code>com.example.demo</code>, which leads to errors such as “required a bean of type … that could not be found”.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.util.List;                 // single-type import
+import java.time.*;                    // wildcard import: LocalDate, LocalTime, ...
+import static java.lang.Math.max;      // static import
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; layers = List.of("controller", "service", "repository");
+        java.util.Set&lt;String&gt; unique = new java.util.HashSet&lt;&gt;(layers); // fully qualified, no import
+        LocalDate today = LocalDate.now();
+        System.out.println("Layers: " + layers);
+        System.out.println("Unique count: " + unique.size());
+        System.out.println("Larger value: " + max(10, 25));
+        System.out.println("Today: " + today);
+        String note = "String needs no import because it lives in java.lang";
+        System.out.println(note);
+    }
+}</code></pre></div></section>
+
+<section class="section" id="equality"><h2>10. equals(), hashCode() and toString()</h2><p>For objects, <code>==</code> checks whether two references point to the <em>same</em> object. <code>equals()</code> checks whether two objects are <em>logically</em> equal. Hash-based collections such as <code>HashSet</code> and <code>HashMap</code> rely on both <code>hashCode()</code> and <code>equals()</code>.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>String a = new String("Arun");
+String b = new String("Arun");
+
+System.out.println(a == b);       // false: different objects
+System.out.println(a.equals(b));  // true: same characters</code></pre>
+<table><tr><th>Rule (the equals/hashCode contract)</th><th>Why it matters</th></tr>
+<tr><td>If <code>a.equals(b)</code> is true, <code>a.hashCode()</code> must equal <code>b.hashCode()</code></td><td>Otherwise HashSet/HashMap may store duplicates or fail to find keys</td></tr>
+<tr><td>Override <code>equals</code> and <code>hashCode</code> together</td><td>Overriding only one breaks the contract</td></tr>
+<tr><td>Base equality on stable, identifying fields</td><td>Changing a field used in <code>hashCode</code> after insertion can “lose” the object inside a set</td></tr>
+<tr><td>Override <code>toString()</code> for readable output</td><td>Makes logs and debugging far easier than <code>User@6d06d69c</code></td></tr></table>
+<div class="callout good"><b>Spring connection:</b> records generate <code>equals</code>, <code>hashCode</code> and <code>toString</code> automatically, which is one reason they suit DTOs. Persistence entities need more care; that is covered when JPA is introduced.</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.util.*;
+
+class User {
+    private final String email;
+    private final String name;
+    User(String email, String name) { this.email = email; this.name = name; }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof User user)) return false;
+        return email.equalsIgnoreCase(user.email);        // identity = email
+    }
+    @Override
+    public int hashCode() { return Objects.hash(email.toLowerCase()); }
+    @Override
+    public String toString() { return "User{email='" + email + "', name='" + name + "'}"; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        User first = new User("arun@example.com", "Arun");
+        User duplicate = new User("ARUN@example.com", "Arun K");
+        System.out.println(first == duplicate);         // false
+        System.out.println(first.equals(duplicate));    // true
+        Set&lt;User&gt; users = new HashSet&lt;&gt;();
+        users.add(first);
+        users.add(duplicate);                            // ignored: logically equal
+        System.out.println(users.size() + " user(s): " + users);
+    }
+}</code></pre></div></section>
+
+<section class="section" id="collections"><h2>11. Collections and Generics</h2><p>Spring APIs frequently return collections of entities or DTOs. Generics make the element type explicit and help the compiler catch type errors.</p>
 <table><tr><th>Type</th><th>Purpose</th><th>Common implementation</th></tr><tr><td><code>List&lt;T&gt;</code></td><td>Ordered collection; duplicates allowed</td><td><code>ArrayList&lt;&gt;</code></td></tr><tr><td><code>Set&lt;T&gt;</code></td><td>Unique elements</td><td><code>HashSet&lt;&gt;</code></td></tr><tr><td><code>Map&lt;K,V&gt;</code></td><td>Key-value pairs</td><td><code>HashMap&lt;&gt;</code></td></tr><tr><td><code>Queue&lt;T&gt;</code></td><td>Elements awaiting processing</td><td><code>ArrayDeque&lt;&gt;</code></td></tr></table>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>List<String> names = new ArrayList<>();
 names.add("Arun");
@@ -353,7 +629,7 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="exceptions"><h2>7. Exception handling</h2><p>An exception represents an abnormal condition during program execution. Understand <code>try</code>, <code>catch</code>, <code>finally</code>, <code>throw</code>, <code>throws</code>, and custom exceptions.</p>
+<section class="section" id="exceptions"><h2>12. Exception handling</h2><p>An exception represents an abnormal condition during program execution. Understand <code>try</code>, <code>catch</code>, <code>finally</code>, <code>throw</code>, <code>throws</code>, and custom exceptions.</p>
 <div class="grid"><div class="tile"><b>Checked exception</b>Compiler requires handling or declaration for checked exception types, e.g. <code>IOException</code>.</div><div class="tile"><b>Unchecked exception</b>Subclasses of <code>RuntimeException</code>; compiler does not require explicit handling, e.g. <code>IllegalArgumentException</code>.</div></div>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public User findById(int id) {
     if (id <= 0) {
@@ -395,7 +671,7 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="annotations"><h2>8. Annotations</h2><p>An annotation adds metadata to a class, method, field, parameter or other program element. By itself, an annotation does not automatically execute the annotated method. A framework or tool reads the metadata and applies behaviour.</p>
+<section class="section" id="annotations"><h2>13. Annotations</h2><p>An annotation adds metadata to a class, method, field, parameter or other program element. By itself, an annotation does not automatically execute the annotated method. A framework or tool reads the metadata and applies behaviour.</p>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>@Override
 public String toString() {
     return "User";
@@ -427,7 +703,32 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="enum"><h2>9. Enums</h2><p>An enum represents a fixed set of constants. It is safer and clearer than scattering status strings throughout the code.</p>
+<section class="section" id="reflection"><h2>14. Reflection (how annotations actually work)</h2><p>Spring finds classes, reads annotations and calls constructors at runtime using <b>reflection</b>: inspecting and invoking code without knowing the class at compile time. Students do not need to write reflection daily, but they must understand that <code>@Service</code> or <code>@GetMapping</code> does nothing by itself; a framework reads it.</p><div class="complete-example"><h3>Complete runnable example — Main.java</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java  (Java 16+)
+import java.lang.annotation.*;
+import java.lang.reflect.*;
+
+@Retention(RetentionPolicy.RUNTIME)      // keep annotation visible at runtime
+@Target(ElementType.TYPE)
+@interface Component { String value() default ""; }
+
+@Component("greeter")
+class Greeter {
+    public Greeter() {}
+    public String hello() { return "Hello from a reflectively created object"; }
+}
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Class&lt;?&gt; type = Class.forName("Greeter");                  // find a class by name
+        Component c = type.getAnnotation(Component.class);          // read the annotation
+        System.out.println("Bean name: " + c.value());
+        Object bean = type.getDeclaredConstructor().newInstance();  // create the object
+        Method m = type.getMethod("hello");
+        System.out.println(m.invoke(bean));                         // call a method
+        for (Method each : type.getDeclaredMethods()) System.out.println("Method: " + each.getName());
+    }
+}</code></pre></div><div class="callout">Spring connection: component scanning, <code>@Autowired</code> injection and JSON (Jackson) mapping all rely on this mechanism.</div></section>
+
+<section class="section" id="enum"><h2>15. Enums</h2><p>An enum represents a fixed set of constants. It is safer and clearer than scattering status strings throughout the code.</p>
 <pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public enum UserStatus {
     ACTIVE,
     INACTIVE,
@@ -458,79 +759,7 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="optional"><h2>10. Optional</h2><p><code>Optional&lt;T&gt;</code> represents a value that may or may not be present. It can make absence explicit, especially in lookup operations.</p>
-<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>Optional<User> result = repository.findById(id);
-
-User user = result.orElseThrow(
-    () -> new UserNotFoundException("User not found")
-);</code></pre>
-<ul><li><code>isPresent()</code> checks whether a value exists.</li><li><code>orElse(defaultValue)</code> supplies a fallback value.</li><li><code>orElseGet(supplier)</code> computes a fallback lazily.</li><li><code>orElseThrow()</code> throws if empty; an overload accepts an exception supplier.</li><li><code>map()</code> transforms a present value.</li></ul>
-<div class="callout warn">Avoid blindly calling <code>get()</code>. Prefer methods that explicitly handle the empty case. Optional is generally most useful as a return type, not as a field in every class or as a replacement for every nullable value.</div>
-<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
-import java.util.Optional;
-class User {
-    private final int id;
-    private final String name;
-    User(int id, String name) { this.id = id; this.name = name; }
-    public String getName() { return name; }
-}
-class UserRepository {
-    public Optional&lt;User&gt; findById(int id) {
-        if (id == 101) return Optional.of(new User(101, "Arun"));
-        return Optional.empty();
-    }
-}
-public class Main {
-    public static void main(String[] args) {
-        UserRepository repository = new UserRepository();
-        User user = repository.findById(101)
-            .orElseThrow(() -&gt; new IllegalStateException("User not found"));
-        System.out.println(user.getName());
-        String displayName = repository.findById(999)
-            .map(User::getName)
-            .orElse("Guest");
-        System.out.println(displayName);
-    }
-}</code></pre></div></section>
-
-<section class="section" id="streams"><h2>11. Lambda expressions and Streams</h2><p>A lambda is a concise way to provide behaviour, often for a functional interface. A Stream processes a sequence of elements through operations such as filter, map and collect.</p>
-<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>List<String> names =
-    List.of("Arun", "Anu", "Bala", "Ajay");
-
-List<String> result = names.stream()
-    .filter(name -> name.startsWith("A"))
-    .map(String::toUpperCase)
-    .toList();
-
-System.out.println(result); // [ARUN, ANU, AJAY]</code></pre>
-<table><tr><th>Operation</th><th>Purpose</th></tr><tr><td><code>filter()</code></td><td>Keep elements matching a condition</td></tr><tr><td><code>map()</code></td><td>Transform each element</td></tr><tr><td><code>sorted()</code></td><td>Sort elements</td></tr><tr><td><code>distinct()</code></td><td>Remove duplicates</td></tr><tr><td><code>toList()</code></td><td>Collect results into a list (Java 16+)</td></tr><tr><td><code>forEach()</code></td><td>Perform an action for each element</td></tr></table>
-<div class="callout">Spring connection: services often filter, transform or map data before returning a response DTO. Understand intermediate operations (such as <code>filter</code>/<code>map</code>) and terminal operations (such as <code>toList</code>/<code>forEach</code>).</div>
-<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run with Java 16+: javac Main.java &amp;&amp; java Main
-import java.util.List;
-class Student {
-    private final String name;
-    private final int marks;
-    Student(String name, int marks) { this.name = name; this.marks = marks; }
-    public String getName() { return name; }
-    public int getMarks() { return marks; }
-}
-public class Main {
-    public static void main(String[] args) {
-        List&lt;Student&gt; students = List.of(
-            new Student("Arun", 82), new Student("Meena", 91),
-            new Student("Bala", 45), new Student("Anu", 76)
-        );
-        List&lt;String&gt; toppers = students.stream()
-            .filter(student -&gt; student.getMarks() &gt;= 75) // filter
-            .map(Student::getName)                       // map
-            .sorted()                                    // sort
-            .toList();                                   // terminal operation
-        System.out.println(toppers);
-        students.forEach(s -&gt; System.out.println(s.getName() + ": " + s.getMarks()));
-    }
-}</code></pre></div></section>
-
-<section class="section" id="records"><h2>12. Records</h2><p>A record is a concise class form intended primarily to carry data. It automatically provides a canonical constructor, component accessors, <code>equals()</code>, <code>hashCode()</code> and <code>toString()</code>.</p>
+<section class="section" id="records"><h2>16. Records</h2><p>A record is a concise class form intended primarily to carry data. It automatically provides a canonical constructor, component accessors, <code>equals()</code>, <code>hashCode()</code> and <code>toString()</code>.</p>
 <div class="tabs"><button class="tab active" data-group="record" data-target="recordClass">Traditional class</button><button class="tab" data-group="record" data-target="recordRecord">Record</button></div>
 <div class="tab-panel active" id="recordClass"><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>public class UserResponse {
     private final int id;
@@ -587,165 +816,14 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="datetime"><h2>13. Date and Time API</h2><p>Know the modern <code>java.time</code> types rather than relying on the older <code>Date</code> and <code>Calendar</code> APIs for new code.</p>
-<table><tr><th>Type</th><th>Represents</th><th>Example</th></tr><tr><td><code>LocalDate</code></td><td>Date without time or timezone</td><td>2026-12-02</td></tr><tr><td><code>LocalTime</code></td><td>Time without date or timezone</td><td>14:30</td></tr><tr><td><code>LocalDateTime</code></td><td>Date and time without timezone</td><td>2026-12-02T14:30</td></tr><tr><td><code>Instant</code></td><td>Point on the UTC timeline</td><td>Timestamp</td></tr><tr><td><code>OffsetDateTime</code></td><td>Date/time with UTC offset</td><td>2026-12-02T14:30+05:30</td></tr></table>
-<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>LocalDate today = LocalDate.now();
-LocalDate joiningDate = LocalDate.of(2026, 7, 1);
-
-if (joiningDate.isBefore(today)) {
-    System.out.println("Joining date has passed");
-}</code></pre>
-<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
-import java.time.*;
-import java.time.format.DateTimeFormatter;
-public class Main {
-    public static void main(String[] args) {
-        LocalDate today = LocalDate.now();
-        LocalDate joiningDate = LocalDate.of(2026, 7, 1);
-        LocalTime currentTime = LocalTime.now();
-        LocalDateTime meeting = LocalDateTime.of(2026, 12, 10, 10, 30);
-        OffsetDateTime indiaTime = OffsetDateTime.now(ZoneId.of("Asia/Kolkata"));
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-        System.out.println("Today: " + today.format(formatter));
-        System.out.println("Joining date passed: " + joiningDate.isBefore(today));
-        System.out.println("Time: " + currentTime);
-        System.out.println("Meeting: " + meeting);
-        System.out.println("India offset time: " + indiaTime);
-    }
-}</code></pre></div></section>
-
-<section class="section" id="json"><h2>14. JSON and Java object basics</h2><p>Spring Boot REST APIs commonly exchange JSON. Students should understand that JSON keys map to Java object properties or record components through a JSON library such as Jackson.</p>
-<div class="grid"><div class="tile"><b>JSON object</b><pre><code>{
-  "name": "Arun",
-  "age": 22
-}</code></pre></div><div class="tile"><b>Java record</b><pre><code>public record StudentRequest(
-    String name,
-    int age
-) {}</code></pre></div></div>
-<p>Understand basic JSON types: string, number, boolean, null, array and object. Also understand that JSON is a data format, not a Java class or database.</p>
-<div class="callout">Spring connection: <code>@RequestBody</code> asks Spring to read the request body and convert it into a Java object; response handling commonly converts Java objects back to JSON.</div>
-<div class="complete-example"><h3>Complete Spring Boot example — application, DTO and controller</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// File 1: SpringBootUserApplication.java
-package com.example.demo;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-@SpringBootApplication
-public class SpringBootUserApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(SpringBootUserApplication.class, args);
-    }
-}
-
-// File 2: StudentRequest.java
-package com.example.demo;
-public record StudentRequest(String name, int age) {}
-
-// File 3: StudentController.java
-package com.example.demo;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-@RestController
-@RequestMapping("/students")
-public class StudentController {
-    @PostMapping
-    public ResponseEntity&lt;StudentRequest&gt; create(@RequestBody StudentRequest request) {
-        // Spring/Jackson converts incoming JSON into the record
-        return ResponseEntity.ok(request);
-    }
-}
-
-// POST /students with Content-Type: application/json
-// Request body: { "name": "Arun", "age": 22 }
-// Response body: { "name": "Arun", "age": 22 }
-// Requires a Spring Boot project with spring-boot-starter-web.</code></pre></div></section>
-
-<section class="section" id="packages"><h2>15. Packages and imports</h2><p>A package groups related classes and gives each class a fully qualified name such as <code>com.example.demo.service.UserService</code>. The package name mirrors the folder structure on disk.</p>
-<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>src/main/java/com/example/demo/
-├── DemoApplication.java          // package com.example.demo;
-├── controller/UserController.java // package com.example.demo.controller;
-├── service/UserService.java       // package com.example.demo.service;
-├── repository/UserRepository.java // package com.example.demo.repository;
-└── dto/UserResponse.java          // package com.example.demo.dto;</code></pre>
-<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>package com.example.demo.controller;
-
-import com.example.demo.service.UserService;   // class from another package
-import java.util.List;                         // JDK class
-
-public class UserController {
-    private final UserService service;
-    public UserController(UserService service) { this.service = service; }
-}</code></pre>
-<table><tr><th>Form</th><th>Example</th><th>Meaning</th></tr>
-<tr><td>Single-type import</td><td><code>import java.util.List;</code></td><td>Imports one type (preferred, explicit)</td></tr>
-<tr><td>Wildcard import</td><td><code>import java.util.*;</code></td><td>Imports all types in that package (not sub-packages)</td></tr>
-<tr><td>Static import</td><td><code>import static java.lang.Math.max;</code></td><td>Use a static member without the class name</td></tr>
-<tr><td>No import needed</td><td><code>String</code>, same-package classes</td><td><code>java.lang</code> and the current package are always visible</td></tr></table>
-<div class="callout warn"><b>Spring connection:</b> component scanning starts from the package of the class annotated with <code>@SpringBootApplication</code> and includes its sub-packages. A <code>@Service</code> placed in <code>com.other.service</code> will not be discovered by an application in <code>com.example.demo</code>, which leads to errors such as “required a bean of type … that could not be found”.</div>
-<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
-import java.util.List;                 // single-type import
-import java.time.*;                    // wildcard import: LocalDate, LocalTime, ...
-import static java.lang.Math.max;      // static import
-
-public class Main {
-    public static void main(String[] args) {
-        List&lt;String&gt; layers = List.of("controller", "service", "repository");
-        java.util.Set&lt;String&gt; unique = new java.util.HashSet&lt;&gt;(layers); // fully qualified, no import
-        LocalDate today = LocalDate.now();
-        System.out.println("Layers: " + layers);
-        System.out.println("Unique count: " + unique.size());
-        System.out.println("Larger value: " + max(10, 25));
-        System.out.println("Today: " + today);
-        String note = "String needs no import because it lives in java.lang";
-        System.out.println(note);
-    }
-}</code></pre></div></section>
-
-<section class="section" id="equality"><h2>16. equals(), hashCode() and toString()</h2><p>For objects, <code>==</code> checks whether two references point to the <em>same</em> object. <code>equals()</code> checks whether two objects are <em>logically</em> equal. Hash-based collections such as <code>HashSet</code> and <code>HashMap</code> rely on both <code>hashCode()</code> and <code>equals()</code>.</p>
-<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>String a = new String("Arun");
-String b = new String("Arun");
-
-System.out.println(a == b);       // false: different objects
-System.out.println(a.equals(b));  // true: same characters</code></pre>
-<table><tr><th>Rule (the equals/hashCode contract)</th><th>Why it matters</th></tr>
-<tr><td>If <code>a.equals(b)</code> is true, <code>a.hashCode()</code> must equal <code>b.hashCode()</code></td><td>Otherwise HashSet/HashMap may store duplicates or fail to find keys</td></tr>
-<tr><td>Override <code>equals</code> and <code>hashCode</code> together</td><td>Overriding only one breaks the contract</td></tr>
-<tr><td>Base equality on stable, identifying fields</td><td>Changing a field used in <code>hashCode</code> after insertion can “lose” the object inside a set</td></tr>
-<tr><td>Override <code>toString()</code> for readable output</td><td>Makes logs and debugging far easier than <code>User@6d06d69c</code></td></tr></table>
-<div class="callout good"><b>Spring connection:</b> records generate <code>equals</code>, <code>hashCode</code> and <code>toString</code> automatically, which is one reason they suit DTOs. Persistence entities need more care; that is covered when JPA is introduced.</div>
-<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
-import java.util.*;
-
-class User {
-    private final String email;
-    private final String name;
-    User(String email, String name) { this.email = email; this.name = name; }
-
-    @Override
-    public boolean equals(Object other) {
-        if (this == other) return true;
-        if (!(other instanceof User user)) return false;
-        return email.equalsIgnoreCase(user.email);        // identity = email
-    }
-    @Override
-    public int hashCode() { return Objects.hash(email.toLowerCase()); }
-    @Override
-    public String toString() { return "User{email='" + email + "', name='" + name + "'}"; }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        User first = new User("arun@example.com", "Arun");
-        User duplicate = new User("ARUN@example.com", "Arun K");
-        System.out.println(first == duplicate);         // false
-        System.out.println(first.equals(duplicate));    // true
-        Set&lt;User&gt; users = new HashSet&lt;&gt;();
-        users.add(first);
-        users.add(duplicate);                            // ignored: logically equal
-        System.out.println(users.size() + " user(s): " + users);
-    }
-}</code></pre></div></section>
-
 <section class="section" id="functional"><h2>17. Functional interfaces and method references</h2><p>A functional interface has exactly one abstract method, so a lambda or method reference can implement it. Lambdas in Optional, Streams and Spring APIs are all implementations of functional interfaces from <code>java.util.function</code>.</p>
-<table><tr><th>Interface</th><th>Method</th><th>Shape</th><th>Typical use</th></tr>
+<h3>From anonymous class to lambda to method reference</h3><p>This section comes <b>before</b> lambdas, Streams and Optional because all three simply plug behaviour into a functional interface.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>Predicate&lt;String&gt; p1 = new Predicate&lt;String&gt;() {      // 1. anonymous class (old style)
+    @Override public boolean test(String s) { return s.isEmpty(); }
+};
+Predicate&lt;String&gt; p2 = s -&gt; s.isEmpty();               // 2. lambda: (parameters) -&gt; expression
+Predicate&lt;String&gt; p3 = String::isEmpty;                // 3. method reference
+Supplier&lt;String&gt; sup = () -&gt; "Guest";                  // no parameters: () -&gt; value
+Function&lt;String,Integer&gt; len = s -&gt; { return s.length(); };  // block body needs return</code></pre><table><tr><th>Interface</th><th>Method</th><th>Shape</th><th>Typical use</th></tr>
 <tr><td><code>Supplier&lt;T&gt;</code></td><td><code>get()</code></td><td>() → T</td><td><code>orElseThrow(() -&gt; new NotFoundException(...))</code></td></tr>
 <tr><td><code>Consumer&lt;T&gt;</code></td><td><code>accept(T)</code></td><td>T → void</td><td><code>forEach(user -&gt; log(user))</code></td></tr>
 <tr><td><code>Function&lt;T,R&gt;</code></td><td><code>apply(T)</code></td><td>T → R</td><td><code>map(UserMapper::toResponse)</code></td></tr>
@@ -790,90 +868,286 @@ public class Main {
     }
 }</code></pre></div></section>
 
-<section class="section" id="composition"><h2>18. Abstract classes, interfaces and composition</h2><p>Both abstract classes and interfaces describe behaviour that other classes complete. Knowing when to use each—and when to avoid inheritance entirely—helps you design clean Spring components.</p>
-<table><tr><th></th><th>Abstract class</th><th>Interface</th></tr>
-<tr><td>Instances</td><td>Cannot be instantiated</td><td>Cannot be instantiated</td></tr>
-<tr><td>State</td><td>Can hold instance fields</td><td>Only constants (<code>static final</code>)</td></tr>
-<tr><td>Constructors</td><td>Yes</td><td>No</td></tr>
-<tr><td>Inheritance</td><td>A class extends only one</td><td>A class can implement many</td></tr>
-<tr><td>Methods</td><td>Abstract and concrete</td><td>Abstract, <code>default</code>, <code>static</code> and <code>private</code></td></tr>
-<tr><td>Use when</td><td>Sharing code and state among closely related classes</td><td>Defining a capability or contract (most Spring services)</td></tr></table>
-<h3>Composition over inheritance</h3><p>Inheritance models an <b>is-a</b> relationship. Composition models a <b>has-a</b> relationship: a class holds references to collaborators and delegates work to them. Spring applications are built mostly by composition—a controller <em>has a</em> service, a service <em>has a</em> repository—and the container injects those collaborators.</p>
-<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>// Inheritance: tightly bound to one parent
-class OrderService extends EmailSender { }
+<section class="section" id="streams"><h2>18. Lambda expressions and Streams</h2><div class="callout warn"><b>Before this:</b> complete the previous section on functional interfaces. Every lambda below implements <code>Predicate</code>, <code>Function</code>, <code>Consumer</code> or <code>Supplier</code>.</div><p>A lambda is a concise way to provide behaviour, often for a functional interface. A Stream processes a sequence of elements through operations such as filter, map and collect.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>List<String> names =
+    List.of("Arun", "Anu", "Bala", "Ajay");
 
-// Composition: depends on a contract, easy to replace or mock
-class OrderService {
-    private final NotificationSender sender;
-    OrderService(NotificationSender sender) { this.sender = sender; }
-}</code></pre>
-<div class="callout good">Spring connection: prefer small interfaces plus constructor-injected collaborators. Deep inheritance hierarchies make components harder to test and change.</div>
+List<String> result = names.stream()
+    .filter(name -> name.startsWith("A"))
+    .map(String::toUpperCase)
+    .toList();
+
+System.out.println(result); // [ARUN, ANU, AJAY]</code></pre>
+<table><tr><th>Operation</th><th>Purpose</th></tr><tr><td><code>filter()</code></td><td>Keep elements matching a condition</td></tr><tr><td><code>map()</code></td><td>Transform each element</td></tr><tr><td><code>sorted()</code></td><td>Sort elements</td></tr><tr><td><code>distinct()</code></td><td>Remove duplicates</td></tr><tr><td><code>toList()</code></td><td>Collect results into a list (Java 16+)</td></tr><tr><td><code>forEach()</code></td><td>Perform an action for each element</td></tr></table>
+<div class="callout">Spring connection: services often filter, transform or map data before returning a response DTO. Understand intermediate operations (such as <code>filter</code>/<code>map</code>) and terminal operations (such as <code>toList</code>/<code>forEach</code>).</div>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run with Java 16+: javac Main.java &amp;&amp; java Main
+import java.util.List;
+class Student {
+    private final String name;
+    private final int marks;
+    Student(String name, int marks) { this.name = name; this.marks = marks; }
+    public String getName() { return name; }
+    public int getMarks() { return marks; }
+}
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Student&gt; students = List.of(
+            new Student("Arun", 82), new Student("Meena", 91),
+            new Student("Bala", 45), new Student("Anu", 76)
+        );
+        List&lt;String&gt; toppers = students.stream()
+            .filter(student -&gt; student.getMarks() &gt;= 75) // filter
+            .map(Student::getName)                       // map
+            .sorted()                                    // sort
+            .toList();                                   // terminal operation
+        System.out.println(toppers);
+        students.forEach(s -&gt; System.out.println(s.getName() + ": " + s.getMarks()));
+    }
+}</code></pre></div></section>
+
+<section class="section" id="optional"><h2>19. Optional</h2><div class="callout warn"><b>Before this:</b> Optional methods such as <code>orElseGet</code>, <code>orElseThrow</code>, <code>map</code> and <code>ifPresent</code> take lambdas, which implement <code>Supplier</code>, <code>Function</code> and <code>Consumer</code>. Study functional interfaces and lambdas first.</div><p><code>Optional&lt;T&gt;</code> represents a value that may or may not be present. It can make absence explicit, especially in lookup operations.</p>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>Optional<User> result = repository.findById(id);
+
+User user = result.orElseThrow(
+    () -> new UserNotFoundException("User not found")
+);</code></pre>
+<ul><li><code>isPresent()</code> checks whether a value exists.</li><li><code>orElse(defaultValue)</code> supplies a fallback value.</li><li><code>orElseGet(supplier)</code> takes a <code>Supplier&lt;T&gt;</code> and calls it only when the Optional is empty. Prefer it over <code>orElse(...)</code> when the fallback is expensive (a database call, object creation).</li><li><code>orElseThrow()</code> throws if empty; an overload accepts an exception supplier.</li><li><code>map()</code> transforms a present value.</li></ul>
+<h3>orElse vs orElseGet</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>String a = Optional.of("Arun").orElse(loadDefault());      // loadDefault() STILL runs
+String b = Optional.of("Arun").orElseGet(() -&gt; loadDefault()); // Supplier NOT called: value present
+String c = Optional.&lt;String&gt;empty().orElseGet(() -&gt; "Guest");  // Supplier called -&gt; "Guest"</code></pre><div class="callout warn">Avoid blindly calling <code>get()</code>. Prefer methods that explicitly handle the empty case. Optional is generally most useful as a return type, not as a field in every class or as a replacement for every nullable value.</div>
 <div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
-interface NotificationSender {
-    void send(String to, String message);
-    default String channel() { return "generic"; }           // default method
+import java.util.Optional;
+class User {
+    private final int id;
+    private final String name;
+    User(int id, String name) { this.id = id; this.name = name; }
+    public String getName() { return name; }
 }
-abstract class BaseSender implements NotificationSender {
-    private int sentCount;                                    // shared state
-    @Override
-    public final void send(String to, String message) {      // template method
-        deliver(to, "[" + channel() + "] " + message);
-        sentCount++;
+class UserRepository {
+    public Optional&lt;User&gt; findById(int id) {
+        if (id == 101) return Optional.of(new User(101, "Arun"));
+        return Optional.empty();
     }
-    protected abstract void deliver(String to, String text);
-    int getSentCount() { return sentCount; }
-}
-class EmailSender extends BaseSender {
-    @Override public String channel() { return "email"; }
-    @Override protected void deliver(String to, String text) { System.out.println("Email to " + to + ": " + text); }
-}
-class SmsSender extends BaseSender {
-    @Override public String channel() { return "sms"; }
-    @Override protected void deliver(String to, String text) { System.out.println("SMS to " + to + ": " + text); }
-}
-class OrderService {                                          // composition
-    private final NotificationSender sender;
-    OrderService(NotificationSender sender) { this.sender = sender; }
-    void placeOrder(String customer) { sender.send(customer, "Your order is confirmed"); }
 }
 public class Main {
     public static void main(String[] args) {
-        new OrderService(new EmailSender()).placeOrder("arun@example.com");
-        new OrderService(new SmsSender()).placeOrder("+91-90000-00000");
+        UserRepository repository = new UserRepository();
+        User user = repository.findById(101)
+            .orElseThrow(() -&gt; new IllegalStateException("User not found"));
+        System.out.println(user.getName());
+        String displayName = repository.findById(999)
+            .map(User::getName)
+            .orElse("Guest");
+        System.out.println(displayName);
+
+        // orElse evaluates its argument eagerly; orElseGet takes a Supplier and runs it lazily
+        String eager = repository.findById(101).map(User::getName).orElse(defaultName("orElse"));
+        String lazy  = repository.findById(101).map(User::getName).orElseGet(() -&gt; defaultName("orElseGet"));
+        String fallback = repository.findById(999).map(User::getName).orElseGet(() -&gt; defaultName("orElseGet"));
+        System.out.println(eager + " " + lazy + " " + fallback);
+    }
+    static String defaultName(String caller) {
+        System.out.println("defaultName() called from " + caller);
+        return "Guest";
     }
 }</code></pre></div></section>
 
-<section class="section" id="jdk"><h2>19. JDK setup, compiling and running</h2><p>Before writing Spring Boot code, students must be able to install a JDK, confirm the version and run Java from the terminal. <b>Spring Boot 3.x requires Java 17 or later</b>; Java 21 (an LTS release) is a common choice for new projects.</p>
-<table><tr><th>Term</th><th>Meaning</th></tr>
-<tr><td>JDK</td><td>Java Development Kit: compiler (<code>javac</code>), runtime and tools. Required for development.</td></tr>
-<tr><td>JRE / runtime</td><td>What runs compiled bytecode. Included in the JDK.</td></tr>
-<tr><td>JVM</td><td>The virtual machine that executes <code>.class</code> bytecode.</td></tr>
-<tr><td>JAR</td><td>A zip archive of classes and resources. Spring Boot builds an executable “fat” JAR.</td></tr>
-<tr><td>Classpath</td><td>Where the JVM looks for classes and libraries. Maven manages it for you.</td></tr>
-<tr><td><code>JAVA_HOME</code></td><td>Environment variable pointing to the JDK folder; used by Maven and IDEs.</td></tr></table>
-<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>java -version            # runtime version (should be 17 or later)
-javac -version           # compiler version
-echo $JAVA_HOME          # macOS/Linux   (Windows: echo %JAVA_HOME%)
-mvn -v                   # shows which Java version Maven is using
+<section class="section" id="datetime"><h2>20. Date and Time API</h2><p>Know the modern <code>java.time</code> types rather than relying on the older <code>Date</code> and <code>Calendar</code> APIs for new code.</p>
+<table><tr><th>Type</th><th>Represents</th><th>Example</th></tr><tr><td><code>LocalDate</code></td><td>Date without time or timezone</td><td>2026-12-02</td></tr><tr><td><code>LocalTime</code></td><td>Time without date or timezone</td><td>14:30</td></tr><tr><td><code>LocalDateTime</code></td><td>Date and time without timezone</td><td>2026-12-02T14:30</td></tr><tr><td><code>Instant</code></td><td>Point on the UTC timeline</td><td>Timestamp</td></tr><tr><td><code>OffsetDateTime</code></td><td>Date/time with UTC offset</td><td>2026-12-02T14:30+05:30</td></tr></table>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>LocalDate today = LocalDate.now();
+LocalDate joiningDate = LocalDate.of(2026, 7, 1);
 
-javac Main.java          # compile -&gt; Main.class
-java Main                # run the class
-java Main.java           # Java 11+: compile and run a single file directly
-java -jar target/demo-0.0.1-SNAPSHOT.jar   # run a packaged Spring Boot app</code></pre>
-<div class="callout warn"><b>Common pitfall:</b> the IDE, the terminal and Maven may each use a different JDK. If Maven reports <code>release version 21 not supported</code> or <code>invalid target release</code>, check <code>mvn -v</code> and <code>JAVA_HOME</code>.</div>
-<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: java Main.java
+if (joiningDate.isBefore(today)) {
+    System.out.println("Joining date has passed");
+}</code></pre>
+<div class="complete-example"><h3>Complete runnable example — Main.java</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Save as Main.java and run: javac Main.java &amp;&amp; java Main
+import java.time.*;
+import java.time.format.DateTimeFormatter;
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Java version : " + System.getProperty("java.version"));
-        System.out.println("Vendor       : " + System.getProperty("java.vendor"));
-        System.out.println("Java home    : " + System.getProperty("java.home"));
-        System.out.println("Feature level: " + Runtime.version().feature());
-        boolean ready = Runtime.version().feature() &gt;= 17;
-        System.out.println(ready ? "Ready for Spring Boot 3" : "Upgrade to Java 17 or later");
+        LocalDate today = LocalDate.now();
+        LocalDate joiningDate = LocalDate.of(2026, 7, 1);
+        LocalTime currentTime = LocalTime.now();
+        LocalDateTime meeting = LocalDateTime.of(2026, 12, 10, 10, 30);
+        OffsetDateTime indiaTime = OffsetDateTime.now(ZoneId.of("Asia/Kolkata"));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        System.out.println("Today: " + today.format(formatter));
+        System.out.println("Joining date passed: " + joiningDate.isBefore(today));
+        System.out.println("Time: " + currentTime);
+        System.out.println("Meeting: " + meeting);
+        System.out.println("India offset time: " + indiaTime);
     }
 }</code></pre></div></section>
 
-<section class="section" id="checklist"><h2>Java readiness checklist</h2><p class="muted">Tick each skill only when you can explain it and write a small example without copying.</p><div class="progress"><span id="readyBar"></span></div><p id="readyText" class="muted">0 of 19 completed</p><div class="checklist" id="readyList"></div></section>
+<section class="section" id="json"><h2>21. JSON and Java object basics</h2><p>Spring Boot REST APIs commonly exchange JSON. Students should understand that JSON keys map to Java object properties or record components through a JSON library such as Jackson.</p>
+<div class="grid"><div class="tile"><b>JSON object</b><pre><code>{
+  "name": "Arun",
+  "age": 22
+}</code></pre></div><div class="tile"><b>Java record</b><pre><code>public record StudentRequest(
+    String name,
+    int age
+) {}</code></pre></div></div>
+<p>Understand basic JSON types: string, number, boolean, null, array and object. Also understand that JSON is a data format, not a Java class or database.</p>
+<div class="callout">Spring connection: <code>@RequestBody</code> asks Spring to read the request body and convert it into a Java object; response handling commonly converts Java objects back to JSON.</div>
+<div class="complete-example"><h3>Complete Spring Boot example — application, DTO and controller</h3><p class="muted">This is a complete example, not an isolated fragment. Copy the code into the named file. Unless marked Spring Boot, it can be compiled and run as a standalone Java program.</p><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// File 1: SpringBootUserApplication.java
+package com.example.demo;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+@SpringBootApplication
+public class SpringBootUserApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(SpringBootUserApplication.class, args);
+    }
+}
+
+// File 2: StudentRequest.java
+package com.example.demo;
+public record StudentRequest(String name, int age) {}
+
+// File 3: StudentController.java
+package com.example.demo;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+@RestController
+@RequestMapping("/students")
+public class StudentController {
+    @PostMapping
+    public ResponseEntity&lt;StudentRequest&gt; create(@RequestBody StudentRequest request) {
+        // Spring/Jackson converts incoming JSON into the record
+        return ResponseEntity.ok(request);
+    }
+}
+
+// POST /students with Content-Type: application/json
+// Request body: { "name": "Arun", "age": 22 }
+// Response body: { "name": "Arun", "age": 22 }
+// Requires a Spring Boot project with spring-boot-starter-web.</code></pre></div></section>
+
+<section class="section" id="di"><h2>22. Dependency injection by hand</h2><p>Dependency Injection (DI) means an object receives its collaborators instead of creating them. Spring is essentially an automatic version of the wiring done in <code>main</code> below, so students should write it manually once.</p><div class="complete-example"><h3>Complete runnable example — Main.java</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Main.java
+interface UserRepository { String findNameById(int id); }
+
+class InMemoryUserRepository implements UserRepository {
+    public String findNameById(int id) { return id == 1 ? "Arun" : "Unknown"; }
+}
+class UserService {
+    private final UserRepository repository;              // depends on the interface
+    UserService(UserRepository repository) {              // constructor injection
+        this.repository = repository;
+    }
+    public String greet(int id) { return "Hello, " + repository.findNameById(id); }
+}
+class UserController {
+    private final UserService service;
+    UserController(UserService service) { this.service = service; }
+    public String handle(int id) { return service.greet(id); }
+}
+public class Main {
+    public static void main(String[] args) {
+        // Manual wiring: this is the job Spring's IoC container does for you
+        UserRepository repository = new InMemoryUserRepository();
+        UserService service = new UserService(repository);
+        UserController controller = new UserController(service);
+        System.out.println(controller.handle(1));
+
+        // Easy to test: inject a fake
+        UserService testService = new UserService(id -&gt; "TestUser");
+        System.out.println(testService.greet(99));
+    }
+}</code></pre></div><div class="callout good"><b>Spring connection:</b> the same code becomes <code>@Repository</code>, <code>@Service</code> and <code>@RestController</code>; Spring creates and injects the beans through constructors.</div></section>
+
+<section class="section" id="build"><h2>23. Maven, Gradle and Git basics</h2><p>Spring Boot projects are built with Maven or Gradle and are normally kept in Git. Students should be able to read these files and run the common commands.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>&lt;!-- pom.xml (Maven): dependencies are downloaded and added to the classpath --&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;
+
+mvn clean package        # compile, test, build the JAR in target/
+mvn test                 # run unit tests only
+./gradlew build          # Gradle equivalent
+
+git init &amp;&amp; git add . &amp;&amp; git commit -m "Initial commit"
+git checkout -b feature/user-api      # work on a branch
+git status / git log --oneline        # inspect state</code></pre><table><tr><th>Concept</th><th>Meaning</th></tr><tr><td>Coordinates</td><td><code>groupId:artifactId:version</code> uniquely identify a library.</td></tr><tr><td>Starter</td><td>A Spring Boot dependency that brings a curated set of libraries.</td></tr><tr><td><code>.gitignore</code></td><td>Exclude <code>target/</code>, <code>.idea/</code> and secrets from Git.</td></tr></table></section>
+
+<section class="section" id="logging"><h2>24. Logging (SLF4J)</h2><p>Professional code uses a logger instead of <code>System.out.println</code>. Spring Boot ships with SLF4J and Logback by default.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+class UserService {
+    private static final Logger log = LoggerFactory.getLogger(UserService.class);
+
+    void create(String email) {
+        log.info("Creating user {}", email);          // {} placeholder, no string concatenation
+        try { /* ... */ }
+        catch (Exception ex) { log.error("Failed to create user {}", email, ex); }
+    }
+}</code></pre><p>Know the levels: <code>TRACE &lt; DEBUG &lt; INFO &lt; WARN &lt; ERROR</code>. Never log passwords or tokens. Set levels in <code>application.properties</code>, for example <code>logging.level.com.example=DEBUG</code>.</p></section>
+
+<section class="section" id="http"><h2>25. HTTP and REST basics</h2><p>Spring Boot web applications expose REST APIs, so students must understand the request/response model before writing controllers.</p><table><tr><th>Method</th><th>Purpose</th><th>Spring annotation</th><th>Typical status</th></tr><tr><td>GET</td><td>Read data</td><td><code>@GetMapping</code></td><td>200</td></tr><tr><td>POST</td><td>Create</td><td><code>@PostMapping</code></td><td>201</td></tr><tr><td>PUT / PATCH</td><td>Replace / partially update</td><td><code>@PutMapping</code> / <code>@PatchMapping</code></td><td>200</td></tr><tr><td>DELETE</td><td>Remove</td><td><code>@DeleteMapping</code></td><td>204</td></tr></table><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>POST /api/users HTTP/1.1
+Content-Type: application/json
+
+{"name":"Arun","email":"arun@example.com"}
+
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"id":101,"name":"Arun","email":"arun@example.com"}</code></pre><p>Also know the status families: <b>2xx</b> success, <b>4xx</b> client error (400 bad request, 401/403 auth, 404 not found), <b>5xx</b> server error; plus path variables (<code>/users/5</code>), query parameters (<code>?page=1</code>), headers and the JSON body.</p></section>
+
+<section class="section" id="sql"><h2>26. SQL and JDBC basics</h2><p>Spring Data JPA hides SQL, but students still need to read tables, write basic queries and understand what a connection and a transaction are.</p><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>CREATE TABLE users (id BIGINT PRIMARY KEY, name VARCHAR(50), email VARCHAR(100));
+INSERT INTO users VALUES (1, 'Arun', 'arun@example.com');
+SELECT * FROM users WHERE name LIKE 'A%' ORDER BY name;
+UPDATE users SET email = 'new@example.com' WHERE id = 1;
+DELETE FROM users WHERE id = 1;
+-- Know: primary key, foreign key, JOIN, GROUP BY, index, transaction (commit / rollback)</code></pre><div class="complete-example"><h3>Complete runnable example — Main.java (needs the H2 driver on the classpath)</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>// Add H2 (com.h2database:h2) to the classpath, then run Main
+import java.sql.*;
+
+public class Main {
+    public static void main(String[] args) throws SQLException {
+        try (Connection con = DriverManager.getConnection("jdbc:h2:mem:demo")) {
+            try (Statement st = con.createStatement()) {
+                st.execute("CREATE TABLE users (id INT PRIMARY KEY, name VARCHAR(50))");
+            }
+            try (PreparedStatement ps = con.prepareStatement("INSERT INTO users VALUES (?, ?)")) {
+                ps.setInt(1, 1); ps.setString(2, "Arun"); ps.executeUpdate();   // parameters prevent SQL injection
+            }
+            try (PreparedStatement ps = con.prepareStatement("SELECT name FROM users WHERE id = ?")) {
+                ps.setInt(1, 1);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) System.out.println(rs.getString("name"));
+                }
+            }
+        }   // try-with-resources closes everything automatically
+    }
+}</code></pre></div><div class="callout warn">Never build SQL by concatenating user input. Use <code>PreparedStatement</code> (or Spring Data parameters) to prevent SQL injection.</div></section>
+
+<section class="section" id="testing"><h2>27. Unit testing with JUnit and Mockito</h2><p>Spring Boot projects include JUnit 5 and Mockito through <code>spring-boot-starter-test</code>. The DI example above is exactly what makes services easy to test.</p><div class="complete-example"><h3>Complete example — UserServiceTest.java (JUnit 5 + Mockito)</h3><pre><button class="copy" onclick="copyCode(this)">Copy complete code</button><code>import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class UserServiceTest {
+    interface UserRepository { String findNameById(int id); }
+    static class UserService {
+        private final UserRepository repository;
+        UserService(UserRepository repository) { this.repository = repository; }
+        String greet(int id) { return "Hello, " + repository.findNameById(id); }
+    }
+
+    @Test
+    void greetsUserFromRepository() {
+        UserRepository repo = mock(UserRepository.class);          // fake dependency
+        when(repo.findNameById(1)).thenReturn("Arun");             // stub behaviour
+        UserService service = new UserService(repo);               // constructor injection
+
+        assertEquals("Hello, Arun", service.greet(1));             // Arrange - Act - Assert
+        verify(repo).findNameById(1);                              // interaction check
+    }
+
+    @Test
+    void throwsForInvalidInput() {
+        assertThrows(IllegalArgumentException.class, () -&gt; { throw new IllegalArgumentException(); });
+    }
+}</code></pre></div><p>Run with <code>mvn test</code>. Know <code>@Test</code>, assertions, the Arrange-Act-Assert pattern, and the difference between a unit test and an integration test (<code>@SpringBootTest</code>).</p></section>
+
+<section class="section" id="checklist"><h2>Java readiness checklist</h2><p class="muted">Tick each skill only when you can explain it and write a small example without copying.</p><div class="progress"><span id="readyBar"></span></div><p id="readyText" class="muted">0 of 27 completed</p><div class="checklist" id="readyList"></div></section>
 
 <section class="section" id="quiz"><h2>Knowledge check</h2><p class="muted">Test whether the Java foundations are clear before moving into Spring Boot.</p><div id="questions"></div><button class="primary" id="grade">Check answers</button> <button id="reset">Reset quiz</button><div class="progress"><span id="quizBar"></span></div><div id="score" aria-live="polite"></div></section>
 <section class="section"><h2>Recommended bridge into Spring Boot</h2><div class="flow"><div class="node">Java classes & interfaces</div><span class="arrow">→</span><div class="node">Constructor injection</div><span class="arrow">→</span><div class="node">Spring Beans</div><span class="arrow">→</span><div class="node">Controller / Service / Repository</div></div><p>Once students can write a small Java application using interfaces, constructors, collections, exceptions and DTO-style records, they are ready to learn how Spring manages and connects those objects.</p></section>
@@ -881,7 +1155,7 @@ public class Main {
 <script>
 function copyCode(btn){const t=btn.parentElement.querySelector('code').innerText;navigator.clipboard.writeText(t).then(()=>{let old=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=old,1100)}).catch(()=>btn.textContent='Select code to copy')}
 document.querySelectorAll('.tab[data-group="record"]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-group="record"]').forEach(x=>x.classList.remove('active'));document.querySelectorAll('#records .tab-panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).classList.add('active')}));
-const skills=['Explain class vs object','Create a class with private fields','Write and call constructors using this','Explain interface vs implementation','Use encapsulation and access modifiers','Explain final for variables, methods and classes','Use static constants and methods','Choose List, Set and Map appropriately','Write generic types such as List<User>','Handle checked and unchecked exceptions','Explain and use annotations','Create and use enums','Use Optional without blindly calling get()','Use filter/map and create a record DTO','Organise classes into packages and use imports','Explain == vs equals() and override hashCode()','Use Supplier, Function, Predicate and method references','Choose between abstract class, interface and composition','Verify the JDK version and run Java from the terminal'];
+const skills=["Verify the JDK version and run Java from the terminal", "Use variables, primitives vs wrappers, Strings, loops and methods", "Explain class vs object", "Implement encapsulation, abstraction, inheritance and polymorphism", "Write and call constructors using this", "Explain interface vs implementation", "Choose between abstract class, interface and composition", "Use encapsulation and access modifiers; explain final", "Use static constants and methods", "Organise classes into packages and use imports", "Explain == vs equals() and override hashCode()", "Choose List, Set and Map appropriately; write generic types such as List<User>", "Handle checked and unchecked exceptions", "Explain and use annotations", "Explain how reflection lets frameworks read annotations", "Create and use enums", "Create a record DTO", "Use Supplier, Function, Predicate and method references", "Write lambdas and filter/map Streams", "Use Optional (orElseGet, orElseThrow, map) without blindly calling get()", "Use java.time types and map objects to JSON", "Wire a service by hand with constructor injection", "Run Maven/Gradle commands and basic Git", "Log with SLF4J placeholders", "Explain HTTP methods, status codes and JSON bodies", "Write basic SQL and use PreparedStatement", "Write a JUnit test with a Mockito mock"];
 const ready=document.getElementById('readyList');skills.forEach((s,i)=>{let l=document.createElement('label');l.innerHTML=`<input type="checkbox"><span>${s}</span>`;let c=l.querySelector('input');c.addEventListener('change',()=>{l.classList.toggle('done',c.checked);let n=ready.querySelectorAll('input:checked').length;document.getElementById('readyBar').style.width=(n/skills.length*100)+'%';document.getElementById('readyText').textContent=n+' of '+skills.length+' completed'});ready.appendChild(l)});
 const qs=[
 ['What does a constructor do?',['Returns a value','Initializes a new object','Destroys an object','Declares an interface'],1,'A constructor initializes an object when it is created.'],
@@ -900,7 +1174,14 @@ const qs=[
 ['If two objects are equal according to equals(), what must be true?',['They are the same reference','Their hashCode() values are equal','Their toString() values differ','Nothing'],1,'The equals/hashCode contract requires equal objects to have equal hash codes.'],
 ['Which functional interface represents a condition that returns true or false?',['Supplier','Consumer','Predicate','Function'],2,'Predicate.test(T) returns a boolean.'],
 ['How many classes can a Java class extend directly?',['One','Two','Unlimited','None'],0,'Java supports single class inheritance, but a class can implement many interfaces.'],
-['What is the minimum Java version for Spring Boot 3?',['Java 8','Java 11','Java 17','Java 21'],2,'Spring Boot 3.x requires Java 17 or later.']
+['What is the minimum Java version for Spring Boot 3?',['Java 8','Java 11','Java 17','Java 21'],2,'Spring Boot 3.x requires Java 17 or later.'],
+['Which comes first logically: functional interfaces or Optional.orElseGet(Supplier)?',['Optional.orElseGet','Functional interfaces and lambdas','Neither','Streams only'],1,'orElseGet takes a Supplier, a functional interface, usually written as a lambda.'],
+['When does Optional.orElseGet(supplier) call the supplier?',['Always','Only when the Optional is empty','Never','Only for null'],1,'orElseGet is lazy; orElse evaluates its argument eagerly.'],
+['Which OOP pillar lets one reference type call different implementations?',['Encapsulation','Polymorphism','Abstraction','Packaging'],1,'Polymorphism chooses behaviour from the actual object at runtime.'],
+['Which OOP pillar hides internal state behind private fields and methods?',['Inheritance','Encapsulation','Overloading','Reflection'],1,'Encapsulation protects state and exposes controlled access.'],
+['Which HTTP status normally indicates a resource was created?',['200','201','404','500'],1,'201 Created is the usual response to a successful POST.'],
+['Why use PreparedStatement?',['It is shorter','It prevents SQL injection with bound parameters','It avoids connections','It creates tables'],1,'Bound parameters keep user input out of the SQL text.'],
+['What does reflection let a framework do?',['Compile faster','Inspect and invoke classes and annotations at runtime','Replace the JVM','Avoid constructors'],1,'Spring uses reflection to scan, read annotations and create beans.']
 ];
 const qroot=document.getElementById('questions');
 function render(){qroot.innerHTML='';qs.forEach((q,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML=`<b>${i+1}. ${q[0]}</b>${q[1].map((v,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${v}</label>`).join('')}<div class="feedback" id="f${i}"></div>`;qroot.appendChild(d)});document.getElementById('score').textContent='';document.getElementById('quizBar').style.width='0%'}
