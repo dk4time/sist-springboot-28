@@ -204,6 +204,15 @@ mvn -version</pre></div>
 
 <section class="step" id="config" data-step><div class="stephead"><div class="num">06</div><div><span class="tag">SPRING BEANS</span><h2>Configure password hashing and OpenAPI</h2></div></div>
 <h3>PasswordConfig.java</h3><p><span class="inlinecode">@Configuration</span> marks a configuration class. <span class="inlinecode">@Bean</span> registers the returned PasswordEncoder object in the Spring application context. The service receives it through constructor injection.</p><div class="codebox"><div class="codebar"><span>config/PasswordConfig.java</span><button onclick="copySource('PasswordConfig.java')">Copy actual file</button></div><pre id="code-PasswordConfig.java"></pre></div>
+<div class="callout"><b>Understand each part:</b>
+<ul>
+<li><code>PasswordConfig</code> is our own class.</li>
+<li><code>@Configuration</code> tells Spring to process its bean definitions.</li>
+<li><code>@Bean</code> tells Spring to register the returned object.</li>
+<li><code>BCryptPasswordEncoder</code> is a predefined implementation.</li>
+<li><code>PasswordEncoder</code> is the interface through which we access it.</li>
+</ul>
+</div>
 <h3>OpenApiConfig.java</h3><p>Provides the API title, version and description shown in OpenAPI documentation.</p><div class="codebox"><div class="codebar"><span>config/OpenApiConfig.java</span><button onclick="copySource('OpenApiConfig.java')">Copy actual file</button></div><pre id="code-OpenApiConfig.java"></pre></div>
 <div class="callout"><b>Bean lifecycle at this stage:</b> Spring creates the PasswordEncoder bean while building the application context. It can then inject that managed bean into UserService. You do not manually instantiate PasswordEncoder inside the service.</div></section>
 
@@ -285,8 +294,51 @@ function showCode(){
   if(el) el.textContent=code.trim();
  }
 }
-function copyText(t){navigator.clipboard.writeText(t).then(()=>alert('Copied to clipboard'))}
-function copySource(key){const code=allSources[key];if(!code){alert('Source not found');return}navigator.clipboard.writeText(code).then(()=>alert(key+' copied'))}
+async function writeClipboard(text){
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (err) {}
+  }
+  // Fallback supports guides opened directly as local HTML files.
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.left = '-9999px';
+  area.style.top = '0';
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+  area.setSelectionRange(0, area.value.length);
+  let copied = false;
+  try { copied = document.execCommand('copy'); } catch (err) {}
+  area.remove();
+  return copied;
+}
+async function copyText(text){
+  const copied = await writeClipboard(text);
+  showCopyFeedback(copied ? 'Copied to clipboard' : 'Copy was blocked by the browser. Select the text and copy manually.');
+}
+async function copySource(key){
+  const code = allSources[key];
+  if (!code) { showCopyFeedback('Source not found: ' + key); return; }
+  const copied = await writeClipboard(code);
+  showCopyFeedback(copied ? key + ' copied' : 'Copy was blocked. Select the code and copy manually.');
+}
+function showCopyFeedback(message){
+  let toast = document.getElementById('copy-feedback');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'copy-feedback';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:9999;background:#172b62;color:#fff;padding:11px 16px;border-radius:9px;box-shadow:0 6px 24px #0003;font:500 13px Inter,system-ui,sans-serif;max-width:min(420px,calc(100vw - 40px))';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.style.display = 'block';
+  clearTimeout(showCopyFeedback.timer);
+  showCopyFeedback.timer = setTimeout(() => { toast.style.display = 'none'; }, 2200);
+}
 const checklist=[
 'Project extracted and opened in the IDE',
 'Java 21 and Maven versions verified',
