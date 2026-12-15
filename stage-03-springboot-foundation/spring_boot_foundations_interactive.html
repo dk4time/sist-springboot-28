@@ -149,7 +149,7 @@ main .t-footer{border:1px solid var(--t-line);border-radius:12px;margin:8px 0 24
 <a href="#web">9. Web fundamentals</a>
 <a href="#maven">10. Maven</a>
 <a href="#initializr">11. Spring Initializr</a>
-<a href="#config">12. Properties & profiles</a>
+<a href="#config">12. Properties & profiles &amp; .env</a>
 <a href="#first-api">13. First REST endpoint</a>
 <a href="#more-spring">14. More Spring concepts</a>
 <a href="#troubleshooting">15. Common errors</a>
@@ -592,7 +592,7 @@ Content-Type: application/json
 </section>
 
 <section id="config">
-<h2>12. application.properties, profiles and configuration values</h2>
+<h2>12. application.properties, profiles, configuration values and .env</h2>
 <p>Spring Boot reads settings from <code>src/main/resources/application.properties</code> (or <code>application.yml</code>). Configuration lives outside the Java code, so the same build can run with different settings.</p>
 <div class="grid">
 <div class="card"><h3>application.properties</h3>
@@ -639,7 +639,14 @@ public class UserRegistrationApplication { ... }</code></pre>
 <tr><td>Environment variable</td><td><code>SPRING_PROFILES_ACTIVE=prod</code></td></tr>
 <tr><td>Override any property</td><td><code>java -jar app.jar --server.port=9090</code></td></tr>
 </tbody></table>
-<div class="callout"><b>Precedence (simplified):</b> command-line arguments override environment variables, which override profile-specific files, which override <code>application.properties</code>. Never commit real passwords or secret keys to these files.</div>
+<div class="callout"><b>Precedence (simplified):</b> command-line arguments override environment variables, which override profile-specific files, which override <code>application.properties</code>. Never commit real passwords or secret keys to these files.</div><h3 id="env-file">Secrets in environment variables and a .env file</h3><p>Settings that differ per machine or are secret (database passwords, API keys) do not belong in <code>application.properties</code>, because that file is committed. Use a <code>${NAME:default}</code> placeholder and keep the real value in an environment variable or in a git-ignored <code>.env</code> file.</p><div class="grid"><div class="card"><h3>application.properties (committed)</h3><pre><code># Spring Boot does not read .env by itself: this line loads it.
+# optional: means "no .env file" is not an error.
+spring.config.import=optional:file:.env[.properties]
+
+server.port=${PORT:8081}
+app.registration.welcome-message=${WELCOME_MESSAGE:Welcome to T.I.M.E.}</code></pre></div><div class="card"><h3>.env (project folder, git-ignored)</h3><pre><code># KEY=value - no quotes, no spaces around =
+PORT=9090
+WELCOME_MESSAGE=Welcome to the Spring Boot batch</code></pre></div></div><table><thead><tr><th>Piece</th><th>What it does</th></tr></thead><tbody><tr><td><code>${PORT:8081}</code></td><td>Use <code>PORT</code> if it is set (environment variable or <code>.env</code>), otherwise <code>8081</code>.</td></tr><tr><td><code>.env</code></td><td>Your own values. Add <code>.env</code> to <code>.gitignore</code>; never commit it.</td></tr><tr><td><code>.env.example</code></td><td>Committed copy with the same keys and no secrets, so classmates know what to set.</td></tr><tr><td>Real environment variable</td><td>Wins over <code>.env</code>. Hosting services such as Render set them in their dashboard.</td></tr></tbody></table><div class="callout warning"><b>Two traps:</b> <code>KEY=</code> with nothing after it sets an <b>empty</b> value (the default is not used), and <code>.env</code> is read from the folder the app is started in, so run it from the project folder.</div>
 </section>
 
 <section id="first-api">
