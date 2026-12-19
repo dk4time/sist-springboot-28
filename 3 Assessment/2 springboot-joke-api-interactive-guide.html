@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spring Boot RestClient — JokeAPI Guide</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#68748a;--line:#e1e6ef;--blue:#425bd0;--soft:#eef1ff;--code:#111b2b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,Segoe UI,Arial}
+header{padding:38px max(22px,calc((100vw - 1250px)/2));background:linear-gradient(120deg,#172554,#425bd0);color:white}header small{letter-spacing:2px;text-transform:uppercase;color:#cbd5ff}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:10px 0}header p{max-width:800px;color:#e0e7ff}
+.wrap{max-width:1250px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:235px 1fr;gap:20px}nav{position:sticky;top:15px;align-self:start;background:white;border:1px solid var(--line);border-radius:14px;padding:15px}nav b{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;margin:4px 8px 10px}nav a{display:block;padding:8px 10px;text-decoration:none;color:#536078;border-radius:8px;font-size:13px}nav a:hover{background:var(--soft);color:var(--blue)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px;scroll-margin-top:15px}h2{font-size:22px;margin:0 0 10px}h3{font-size:16px;margin:20px 0 8px}.muted{color:var(--muted)}.tag{display:inline-block;background:var(--soft);color:var(--blue);padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+pre{background:var(--code);color:#e6edf7;padding:17px;border-radius:10px;overflow:auto;font:13px/1.6 ui-monospace,Consolas,monospace;margin:0}.codehead{display:flex;justify-content:space-between;align-items:center;background:#1b2940;color:#cbd5e1;padding:8px 12px;border-radius:10px 10px 0 0;font-size:12px}.code{margin:12px 0 16px}.code pre{border-radius:0 0 10px 10px}.copy{background:#334663;color:white;border:0;border-radius:6px;padding:5px 9px;cursor:pointer}
+.note{background:#eef2ff;border-left:4px solid var(--blue);padding:12px 14px;border-radius:0 8px 8px 0;margin:13px 0}.warning{background:#fff7e9;border-left-color:#c17a20}.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}.flow span{background:#f7f8ff;border:1px solid var(--line);padding:12px;border-radius:9px;font-weight:650}.flow strong{color:var(--blue)}
+button.action{border:0;background:var(--blue);color:white;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:650}.demo{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfcff}.result{margin-top:12px;padding:13px;background:#f1f4fb;border-radius:9px;min-height:55px}.result p{margin:4px 0}.quiz{padding:14px;background:#fafbff;border:1px solid var(--line);border-radius:10px;margin:12px 0}.quiz button{display:block;width:100%;text-align:left;padding:9px;margin:6px 0;border:1px solid var(--line);background:white;border-radius:7px;cursor:pointer}.feedback{font-weight:700;min-height:22px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{background:#f8f9fc;color:#59667e}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap}nav b{width:100%}}
+</style></head><body>
+<header><small>Spring Boot · Java 17 · RestClient</small><h1>Call an External API with JokeAPI</h1><p>Build a small Spring Boot application that calls the Programming Joke endpoint, converts the JSON response into a Java DTO, and exposes it through your own REST endpoint.</p></header>
+<div class="wrap"><nav><b>GUIDE CONTENTS</b><a href="#goal">01 · What we build</a><a href="#flow">02 · Request flow</a><a href="#project">03 · Project setup</a><a href="#config">04 · RestClient bean</a><a href="#dto">05 · DTO</a><a href="#service">06 · Service call</a><a href="#controller">07 · Controller</a><a href="#run">08 · Run and test</a><a href="#response">09 · Understand JSON</a><a href="#quiz">10 · Quick quiz</a></nav>
+<main>
+<section id="goal"><span class="tag">Learning objective</span><h2>01 · What are we building?</h2><p>Our Spring Boot application will call this external endpoint:</p><p><a href="https://v2.jokeapi.dev/joke/Programming" target="_blank">https://v2.jokeapi.dev/joke/Programming</a></p><p>We will also create our own endpoint:</p><p><code>GET http://localhost:8080/api/jokes/programming</code></p><div class="note">JokeAPI returns JSON. It does not require an API key. It can return a <code>single</code> joke or a <code>twopart</code> joke, so our DTO includes fields for both formats.</div></section>
+<section id="flow"><h2>02 · Understand the request flow</h2><div class="flow"><span>Browser / Postman</span><strong>→</strong><span>JokeController</span><strong>→</strong><span>JokeService</span></div><div class="flow"><span>JokeService</span><strong>→</strong><span>RestClient</span><strong>→</strong><span>JokeAPI</span></div><div class="flow"><span>External JSON</span><strong>→</strong><span>JokeResponse DTO</span><strong>→</strong><span>Browser</span></div><p class="muted">The controller handles our incoming request. The service makes the outgoing HTTP call. RestClient handles the HTTP communication.</p></section>
+<section id="project"><h2>03 · Create the Spring Boot project</h2><p>Use Spring Initializr or the ZIP project. Select:</p><ul><li>Project: Maven</li><li>Language: Java</li><li>Spring Boot: 3.2 or newer (this project uses 3.5.5)</li><li>Java: 17</li><li>Dependency: Spring Web</li></ul><p>Folder structure:</p><pre>src/main/java/com/example/jokes/
+├── JokeApiApplication.java
+├── config/
+│   └── RestClientConfig.java
+├── controller/
+│   ├── JokeController.java
+│   └── GlobalExceptionHandler.java
+├── dto/
+│   └── JokeResponse.java
+└── service/
+    └── JokeService.java</pre></section>
+<section id="config"><h2>04 · Configure RestClient</h2><p>Create <code>RestClientConfig.java</code>. The base URL is the common host; the service method will provide the remaining path.</p><div class="code"><div class="codehead">RestClientConfig.java <button class="copy">Copy</button></div><pre><code>@Configuration
+public class RestClientConfig {
+
+    @Bean
+    public RestClient jokeRestClient() {
+        return RestClient.builder()
+                .baseUrl("https://v2.jokeapi.dev")
+                .build();
+    }
+}</code></pre></div><p><b>@Configuration</b> marks a configuration class. <b>@Bean</b> registers the RestClient object in Spring's application context. Spring can inject it into the service constructor.</p></section>
+<section id="dto"><h2>05 · Create the DTO</h2><p>JokeAPI may return one of two structures:</p><pre>// Single joke
+{ "category":"Programming", "type":"single", "joke":"...", "id":12 }
+
+// Two-part joke
+{ "category":"Programming", "type":"twopart",
+  "setup":"Question...", "delivery":"Answer...", "id":58 }</pre><p>Use a Java record for a compact DTO. Unknown JSON fields are ignored.</p><div class="code"><div class="codehead">JokeResponse.java <button class="copy">Copy</button></div><pre><code>@JsonIgnoreProperties(ignoreUnknown = true)
+public record JokeResponse(
+    boolean error,
+    String category,
+    String type,
+    String joke,
+    String setup,
+    String delivery,
+    Integer id,
+    String lang
+) {}</code></pre></div><div class="note">Why are <code>joke</code>, <code>setup</code> and <code>delivery</code> all present? A single joke uses <code>joke</code>; a two-part joke uses <code>setup</code> and <code>delivery</code>. Fields not present in a particular response will be null.</div></section>
+<section id="service"><h2>06 · Make the API call in Service</h2><p>Inject RestClient using constructor injection. The URI below is appended to the configured base URL.</p><div class="code"><div class="codehead">JokeService.java <button class="copy">Copy</button></div><pre><code>@Service
+public class JokeService {
+
+    private final RestClient jokeRestClient;
+
+    public JokeService(RestClient jokeRestClient) {
+        this.jokeRestClient = jokeRestClient;
+    }
+
+    public JokeResponse getProgrammingJoke() {
+        return jokeRestClient.get()
+                .uri("/joke/Programming")
+                .retrieve()
+                .body(JokeResponse.class);
+    }
+}</code></pre></div><table><tr><th>Code</th><th>Meaning</th></tr><tr><td><code>get()</code></td><td>Choose HTTP GET method.</td></tr><tr><td><code>uri()</code></td><td>Set the API path.</td></tr><tr><td><code>retrieve()</code></td><td>Execute the request and prepare to read response.</td></tr><tr><td><code>body(JokeResponse.class)</code></td><td>Convert JSON response to Java DTO.</td></tr></table></section>
+<section id="controller"><h2>07 · Create the Controller</h2><p>The controller exposes a local endpoint for the browser or frontend.</p><div class="code"><div class="codehead">JokeController.java <button class="copy">Copy</button></div><pre><code>@RestController
+@RequestMapping("/api/jokes")
+public class JokeController {
+
+    private final JokeService jokeService;
+
+    public JokeController(JokeService jokeService) {
+        this.jokeService = jokeService;
+    }
+
+    @GetMapping("/programming")
+    public JokeResponse getProgrammingJoke() {
+        return jokeService.getProgrammingJoke();
+    }
+}</code></pre></div><p>Spring serializes the returned Java DTO into JSON and sends it to the caller.</p></section>
+<section id="run"><h2>08 · Run and test</h2><p>Start the application:</p><pre>mvn spring-boot:run</pre><p>Open this URL in a browser or Postman:</p><pre>GET http://localhost:8080/api/jokes/programming</pre><div class="demo"><b>Try the external API directly</b><p class="muted">This button opens JokeAPI in a new tab. Your Spring Boot application must be running separately to test your local endpoint.</p><button class="action" onclick="window.open('https://v2.jokeapi.dev/joke/Programming','_blank')">Open JokeAPI response</button></div><div class="note warning">If your local endpoint returns 502 or 500, check that the machine has internet access and inspect the Spring Boot console for the upstream error.</div></section>
+<section id="response"><h2>09 · Understand the response</h2><p>When the upstream response is a single joke, the response may contain <code>type: "single"</code> and a <code>joke</code> property. When it is a two-part joke, it contains <code>type: "twopart"</code>, <code>setup</code> and <code>delivery</code>.</p><p>For a simple frontend, display it conditionally:</p><pre>if (response.type === "single") {
+  show(response.joke);
+} else {
+  show(response.setup);
+  show(response.delivery);
+}</pre><p class="muted">JokeAPI has a documented rate limit of 120 requests per minute. Avoid repeatedly refreshing or polling the endpoint rapidly.</p></section>
+<section id="quiz"><h2>10 · Quick knowledge check</h2><div class="quiz" data-answer="b"><b>1. Where should the external API call normally be written?</b><button data-v="a">Controller</button><button data-v="b">Service</button><button data-v="c">Main application class</button><div class="feedback"></div></div><div class="quiz" data-answer="c"><b>2. What does <code>body(JokeResponse.class)</code> do?</b><button data-v="a">Starts the Spring server</button><button data-v="b">Sets the base URL</button><button data-v="c">Maps response JSON to a Java object</button><div class="feedback"></div></div><div class="quiz" data-answer="a"><b>3. Why do we include both <code>setup</code> and <code>delivery</code> in the DTO?</b><button data-v="a">The API can return a two-part joke</button><button data-v="b">Spring requires exactly two strings</button><button data-v="c">They are request headers</button><div class="feedback"></div></div></section>
+</main></div>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.parentElement.nextElementSibling.innerText);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1300)}catch(e){b.textContent='Select code'}})
+document.querySelectorAll('.quiz').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{let ok=b.dataset.v===q.dataset.answer, f=q.querySelector('.feedback');f.textContent=ok?'Correct!':'Try again.';f.style.color=ok?'#16845b':'#b45309'}));
+</script></body></html>
