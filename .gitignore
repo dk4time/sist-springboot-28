@@ -4,6 +4,8 @@ chennai-ride-app_java
 js_fundamentals
 approval-workflow-react
 3_Assessment/*/Solution/
+3_Assessment/*/Question Paper/*
+!3_Assessment/*/Question Paper/SET A.pdf
 node_modules/
 
 # Maven
